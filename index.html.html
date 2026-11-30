@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 沖繩 5 天 4 夜聖誕自駕全攻略</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 Font Awesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        coral: {
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        },
+                        xmasgold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂捲軸隱藏與平滑過渡 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .card-hover {
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-ocean-500 selection:text-white pb-16">
+
+    <!-- 全域提示訊息 Toast（取代 alert） -->
+    <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+        <div class="bg-slate-900/95 backdrop-blur-md text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+            <span id="toast-message">已複製到剪貼簿</span>
+        </div>
+    </div>
+
+    <!-- 頂部英雄區塊 (Hero Header) -->
+    <header class="relative bg-gradient-to-br from-ocean-900 via-ocean-800 to-slate-900 text-white overflow-hidden shadow-xl">
+        <!-- 背景裝飾光暈 -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-ocean-500/20 blur-3xl"></div>
+            <div class="absolute top-1/2 -left-20 w-64 h-64 rounded-full bg-xmasgold-500/15 blur-3xl"></div>
+            <!-- 細微網格紋理 -->
+            <svg class="absolute inset-0 w-full h-full opacity-10" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="white" stroke-width="0.8"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-7">
+            <!-- 頂部標籤列 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-xmasgold-500/20 text-xmasgold-400 border border-xmasgold-400/30">
+                        <i class="fa-solid fa-snowflake"></i> 2026/12/23 - 12/27 聖誕限定
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-ocean-500/25 text-ocean-100 border border-ocean-400/30">
+                        <i class="fa-solid fa-car-side"></i> 聖誕節慶・彈性自駕路線版
+                    </span>
+                </div>
+            </div>
+
+            <!-- 主標題與副標題 -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                        沖繩 5 天 4 夜<span class="text-transparent bg-clip-text bg-gradient-to-r from-xmasgold-400 via-amber-300 to-coral-400">聖誕自駕全攻略</span>
+                    </h1>
+                    <p class="mt-2 text-ocean-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        先直衝北部名護，再沿西海岸一路向南玩回那霸與瀨長島！行程節奏保有彈性，無論同行人數增減皆可輕鬆套用，手機點開就能一鍵導航出發。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 黏性 5 天分頁導覽列 (Sticky Day Tabs) -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6">
+            <div id="day-tabs" class="flex items-center gap-2 py-2.5 overflow-x-auto no-scrollbar" role="tablist">
+                <!-- 由 JavaScript 動態渲染 5 個分頁按鈕 -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容區 -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
+        <!-- 當日總覽卡片 (Day Overview Card) -->
+        <section id="day-overview" class="mb-6">
+            <!-- 由 JavaScript 動態渲染 -->
+        </section>
+
+        <!-- 景點時間軸列表 (Timeline Cards) -->
+        <section id="timeline-container" class="space-y-6">
+            <!-- 由 JavaScript 動態渲染 -->
+        </section>
+
+        <!-- 底部前後天快速切換按鈕 -->
+        <div class="mt-10 flex items-center justify-between gap-4 pt-6 border-t border-slate-200">
+            <button id="prev-day-btn" onclick="changeDay(-1)" class="flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-ocean-500 hover:text-ocean-600 font-bold text-sm shadow-sm transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span id="prev-day-label">上一天</span>
+            </button>
+
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="p-3 rounded-xl bg-slate-200/70 hover:bg-slate-300 text-slate-700 text-sm font-semibold transition cursor-pointer" title="回到頂部">
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+
+            <button id="next-day-btn" onclick="changeDay(1)" class="flex items-center gap-2 px-4 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm shadow-md shadow-ocean-600/20 transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none">
+                <span id="next-day-label">下一天</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </main>
+
+    <script>
+        /**
+         * 2026 沖繩 5 天 4 夜聖誕自駕行程完整資料庫
+         * 每個景點皆內建：
+         * - 精準 Google Maps 導航查詢字串 (mapQuery)
+         * - 日本車機專用搜尋關鍵字/電話 (carNavKeyword)
+         * - 實際景點情境視覺圖（支援真實 Unsplash 高畫質風景圖 + 專屬繪製之精緻景點情境 SVG 備援與疊加質感，確保 100% 不破圖且極具臨場感）
+         */
+        const itineraryData = [
+            {
+                day: 1,
+                date: "12/23 (週三)",
+                shortTitle: "Day 1",
+                tabDate: "12/23",
+                theme: "北上極速衝刺・聖誕燈飾之夜",
+                routeSummary: "那霸機場取車 ➔ 沖繩自動車道直衝名護 ➔ 折返北谷美國村",
+                driveTime: "總車程約 2 小時 45 分（高速公路為主）",
+                hotel: "北谷溫泉飯店（Vessel Hotel Campana 或 Terme VILLA Chula-U）",
+                proTip: "出關取車後直接上高速公路（許田 IC 下交流道），務必在 16:00 前抵達 DINO 恐龍公園，天黑前拍完恐龍再南下美國村看聖誕點燈！",
+                spots: [
+                    {
+                        id: "d1-1",
+                        time: "11:30 - 13:30",
+                        category: "自駕啟程",
+                        categoryColor: "bg-sky-100 text-sky-700",
+                        name: "那霸機場 & 租車中心取車",
+                        jpName: "那覇空港 レンタカー",
+                        mapQuery: "Naha Airport Okinawa",
+                        carNavKeyword: "那覇空港 / 098-857-6851",
+                        imageUrl: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "airport",
+                        svgCaption: "NAHA AIRPORT ・ 沖繩自駕之旅正式啟動",
+                        highlights: "抵達那霸機場後搭乘租車公司接駁車前往取車。檢查車身外觀、設定車機語言（繁體中文）與 ETC 卡片，隨即從「那霸 IC」或「豐見城・名嘉地 IC」接沖繩自動車道一路向北！",
+                        boysGuide: "若同行有兩位以上駕駛可輪流開長途更輕鬆！建議在機場或高速公路「伊藝休息站（伊芸SA）」買杯 Blue Seal 冰淇淋或罐裝咖啡提神，順便眺望太平洋海景。"
+                    },
+                    {
+                        id: "d1-2",
+                        time: "15:00 - 16:45",
+                        category: "自然探險",
+                        categoryColor: "bg-emerald-100 text-emerald-700",
+                        name: "DINO 恐龍公園（山原亞熱帶之森）",
+                        jpName: "DINO恐竜PARK やんばる亜熱帯の森",
+                        mapQuery: "DINO Dinosaur Park Yanbaru Subtropical Forest Nago",
+                        carNavKeyword: "御菓子御殿 名護店 / 0980-54-8515",
+                        imageUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "dino",
+                        svgCaption: "YANBARU JUNGLE ・ 原始筆筒樹林與巨型恐龍",
+                        highlights: "位於本島北部名護的原始侏羅紀森林步道！超過 80 隻會動、會發出吼叫聲的逼真恐龍隱藏在巨大筆筒樹叢中，彷彿走進《侏羅紀公園》電影場景。",
+                        boysGuide: "園區最後入園時間為 17:30，建議 16:00 前抵達光線最好拍！逛完出口就是「御菓子御殿 名護店」，可順手買紅芋塔當車上零食，接著走高速公路南下北谷（約 1 小時）。"
+                    },
+                    {
+                        id: "d1-3",
+                        time: "18:00 - 21:30",
+                        category: "聖誕夜景・住宿",
+                        categoryColor: "bg-amber-100 text-amber-800",
+                        name: "北谷美國村 聖誕燈飾 & 溫泉飯店",
+                        jpName: "美浜タウンリゾート・アメリカンビレッジ",
+                        mapQuery: "American Village Chatan Okinawa",
+                        carNavKeyword: "美浜アメリカンビレッジ / 098-926-4455",
+                        imageUrl: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "americanVillage",
+                        svgCaption: "MIHAMA CHRISTMAS ・ 港灣聖誕燈海與美式夜生活",
+                        highlights: "12 月下旬的美國村整座街區掛滿璀璨聖誕燈飾與巨型聖誕樹，充滿濃濃美式西海岸節慶氛圍！晚上入住北谷海景溫泉飯店，洗去第一天長途駕駛的疲勞。",
+                        boysGuide: "晚餐推薦大口吃美式厚切牛排（如 Steak House 88）或沖繩靈魂美食「塔可飯（Taco Rice）」；飯後逛美式選物店、軍事風格潮牌店與海濱步道喝杯精釀啤酒！"
+                    }
+                ]
+            },
+            {
+                day: 2,
+                date: "12/24 (週四)",
+                shortTitle: "Day 2",
+                tabDate: "12/24",
+                theme: "中部海景早午餐・植物園百萬燈光秀",
+                routeSummary: "美國村悠閒海景早午餐 ➔ 橫跨中部前往東南植物樂園 ➔ 返回北谷續住",
+                driveTime: "總車程約 1 小時 10 分（輕鬆放射狀自駕）",
+                hotel: "續住北谷溫泉飯店（免收行李超輕鬆）",
+                proTip: "平安夜重頭戲在晚上！下午 14:30 再出發前往東南植物樂園即可，白天先看水豚與珍稀植物，17:00 點燈後直接欣賞全日本前三名燈光秀。",
+                spots: [
+                    {
+                        id: "d2-1",
+                        time: "09:30 - 13:30",
+                        category: "海景早午餐",
+                        categoryColor: "bg-orange-100 text-orange-700",
+                        name: "北谷美國村海景咖啡廳 & 海岸散步",
+                        jpName: "北谷デポアイランド 海沿いカフェ",
+                        mapQuery: "Depot Island Chatan Okinawa",
+                        carNavKeyword: "デポアイランド / 098-926-3322",
+                        imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "beachCafe",
+                        svgCaption: "CHATAN OCEAN VIEW ・ 陽光海岸與美式早午餐",
+                        highlights: "睡到自然醒後，在 Depot Island 海濱木棧道挑選一間面海咖啡廳（如 ZHYVAGO COFFEE WORKS 或 The Calif Kitchen），邊看蔚藍東海邊享用班尼迪克蛋與手沖咖啡。",
+                        boysGuide: "上午陽光斜射在彩色美式建築上超級好拍！吃完早午餐還能順便逛逛白天的美國村潮流選物店與衝浪品牌，完全不趕時間。"
+                    },
+                    {
+                        id: "d2-2",
+                        time: "14:30 - 20:30",
+                        category: "聖誕燈光秀",
+                        categoryColor: "bg-rose-100 text-rose-700",
+                        name: "東南植物樂園（沖繩南國燈光秀）",
+                        jpName: "東南植物楽園 沖縄南国イルミネーション",
+                        mapQuery: "Southeast Botanical Gardens Okinawa",
+                        carNavKeyword: "東南植物楽園 / 098-939-2555",
+                        imageUrl: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "botanicalLights",
+                        svgCaption: "ILLUMINATION TOP 3 ・ 全日本前三名百萬南國燈海",
+                        highlights: "獲選「全日本燈光秀大賞」前三名的冬季奇蹟！14:30 入園先在亞歷山大椰子林步道散步、近距離餵食超萌水豚與松鼠猴；17:00 點燈後超過 400 萬顆燈泡瞬間點亮水上蓮花與棕櫚大道。",
+                        boysGuide: "平安夜當晚人潮較多，14:30 提早抵達不僅停車位好找，還能一次買齊「日夜聯票」拍到白天與黑夜兩種絕美反差！20:00 左右啟程返回北谷約 35 分鐘。"
+                    },
+                    {
+                        id: "d2-3",
+                        time: "21:00 - 23:00",
+                        category: "續住放鬆",
+                        categoryColor: "bg-indigo-100 text-indigo-700",
+                        name: "北谷溫泉飯店・平安夜泡湯夜宵",
+                        jpName: "北谷温泉 リゾートホテル",
+                        mapQuery: "Vessel Hotel Campana Okinawa",
+                        carNavKeyword: "ベッセルホテルカンパーナ沖縄 / 098-926-1188",
+                        imageUrl: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "onsen",
+                        svgCaption: "CHATAN ONSEN ・ 展望大浴場與平安夜乾杯",
+                        highlights: "連續兩晚入住北谷同一間飯店，省去收拾行李與 Check-in 的時間。回到飯店直接進大浴場泡湯舒緩雙腿，享受完美平安夜。",
+                        boysGuide: "泡完湯後去飯店旁的 Lawson 或 FamilyMart 掃貨沖繩限定啤酒、炸雞與泡盛調酒，回房間聊天打電動超愜意！"
+                    }
+                ]
+            },
+            {
+                day: 3,
+                date: "12/25 (週五)",
+                shortTitle: "Day 3",
+                tabDate: "12/25",
+                theme: "西海岸購物馬拉松・屋台村微醺夜",
+                routeSummary: "北谷出發 ➔ 來客夢 ➔ 浦添 PARCO CITY ➔ (彈性)新都心 ➔ 那霸國際通",
+                driveTime: "總車程約 1 小時 15 分（由北向南順路推進）",
+                hotel: "那霸市區溫泉飯店（國際通或縣廳前周邊）",
+                proTip: "三間大商場全逛會鐵腿！建議主攻「來客夢」與海景超強的「PARCO CITY」，將「新都心 Main Place」當作彈性補給站，晚上停好車走路去國際通屋台村嗨翻聖誕夜！",
+                spots: [
+                    {
+                        id: "d3-1",
+                        time: "10:00 - 13:00",
+                        category: "旗艦購物",
+                        categoryColor: "bg-blue-100 text-blue-700",
+                        name: "永旺夢樂城沖繩來客夢（AEON MALL Rycom）",
+                        jpName: "イオンモール沖縄ライカム",
+                        mapQuery: "AEON MALL Okinawa Rycom",
+                        carNavKeyword: "イオンモール沖縄ライカム / 098-930-0425",
+                        imageUrl: "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "mall",
+                        svgCaption: "AEON RYCOM ・ 沖繩最大巨型水族箱購物中心",
+                        highlights: "沖繩規模最大的度假型購物中心，一樓大廳設有超壯觀的巨型海水魚水族箱！集結超過 200 間品牌、運動用品店、寶可夢中心與超好買的超市。",
+                        boysGuide: "建議 10:00 開門就進場，先衝寶可夢中心（Pokémon Center Okinawa）與運動戶外品牌（Mont-bell、ABC-MART Grand Stage），免稅櫃台集中在同一區超方便。"
+                    },
+                    {
+                        id: "d3-2",
+                        time: "13:45 - 17:15",
+                        category: "海景商場",
+                        categoryColor: "bg-cyan-100 text-cyan-800",
+                        name: "浦添西海岸 PARCO CITY",
+                        jpName: "サンエー浦添西海岸 PARCO CITY",
+                        mapQuery: "SAN-A Urasoe West Coast PARCO CITY",
+                        carNavKeyword: "サンエー浦添西海岸パルコシティ / 098-871-1120",
+                        imageUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "parcoSea",
+                        svgCaption: "PARCO CITY ・ 緊鄰西海岸碧海藍天的潮流聖地",
+                        highlights: "沿著 58 號海濱公路一路向南抵達！面海側一整排落地窗美食街與咖啡廳能直接俯瞰無敵海景，商場內品牌年輕潮流，停車場免費且車位極多。",
+                        boysGuide: "午餐推薦在 2F 海景美食街大啖敘敘苑燒肉商業午餐或海鮮丼！男生必逛 HMV、動漫公仔專賣店、選物店與各大日系潮流服飾。"
+                    },
+                    {
+                        id: "d3-3",
+                        time: "17:45 - 18:45",
+                        category: "彈性補給",
+                        categoryColor: "bg-slate-200 text-slate-700",
+                        name: "【彈性站】那霸新都心 Main Place",
+                        jpName: "サンエー那覇メインプレイス",
+                        mapQuery: "San-A Naha Main Place",
+                        carNavKeyword: "サンエー那覇メインプレイス / 098-951-3300",
+                        imageUrl: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "cityStop",
+                        svgCaption: "SHINTOSHIN HUB ・ 藥妝超市與電器最後補貨",
+                        highlights: "作為進入那霸市區前的「彈性補給站」：若前兩站已買夠，可直接跳過先去飯店 Check-in；若有漏買的日系家電（旁邊就是 Yamada 電機）或超市零食，在此一站補齊！",
+                        boysGuide: "那霸市區傍晚 17:30-19:00 較容易塞車，彈性調整停留時間能讓你們更從容停進飯店停車場。"
+                    },
+                    {
+                        id: "d3-4",
+                        time: "19:30 - 23:00",
+                        category: "聖誕夜市・住宿",
+                        categoryColor: "bg-coral-500/15 text-coral-600",
+                        name: "國際通屋台村 & 那霸溫泉飯店",
+                        jpName: "国際通り屋台村",
+                        mapQuery: "Kokusai Dori Yataimura Naha",
+                        carNavKeyword: "国際通り屋台村 / 098-863-8350",
+                        imageUrl: "https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "yatai",
+                        svgCaption: "KOKUSAI YATAIMURA ・ 燈籠串燒與 Orion 聖誕乾杯",
+                        highlights: "先至那霸市區溫泉飯店停好車並 Check-in，隨後步行前往充滿日式祭典氣氛的「國際通屋台村」！20 多間露天小吃攤聚集了沖繩關東煮、炭火串燒、石垣牛握壽司與在地居酒屋。",
+                        boysGuide: "逛屋台村最適合「續攤制（はしご酒）」！第一攤吃串燒配冰涼 Orion 生啤，第二攤換吃沖繩炒苦瓜與泡盛，氣氛熱鬧超有過聖誕節的感覺！"
+                    }
+                ]
+            },
+            {
+                day: 4,
+                date: "12/26 (週六)",
+                shortTitle: "Day 4",
+                tabDate: "12/26",
+                theme: "首里城重啟巡禮・瀨長島看飛機泡湯",
+                routeSummary: "那霸飯店 ➔ 首里城公園 ➔ 南下移動至瀨長島 Umikaji Terrace ➔ 龍神之湯",
+                driveTime: "總車程約 45 分鐘（輕鬆文化與海島度假日）",
+                hotel: "琉球溫泉 瀨長島飯店（Ryukyu Onsen Senagajima Hotel）",
+                proTip: "2026 年 11 月重啟的正殿是今年最大亮點！下午早點抵達瀨長島，剛好趕上白天的地中海希臘風拍照、傍晚夕陽，以及晚上邊泡露天溫泉邊看飛機起降。",
+                spots: [
+                    {
+                        id: "d4-1",
+                        time: "09:30 - 12:00",
+                        category: "歷史地標",
+                        categoryColor: "bg-red-100 text-red-700",
+                        name: "首里城公園（2026 正殿重啟巡禮）",
+                        jpName: "首里城公園",
+                        mapQuery: "Shurijo Castle Park Naha",
+                        carNavKeyword: "首里城公園 / 098-886-2020",
+                        imageUrl: "https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "shuriCastle",
+                        svgCaption: "SHURIJO REBORN 2026 ・ 琉球王國朱紅正殿重現",
+                        highlights: "歷經多年精心修復，首里城正殿已於 2026 年 11 月正式重啟開放！朱紅色宮殿結合琉球傳統木造工藝與龍柱雕刻，登上高處還能俯瞰整座那霸市區與遠方海景。",
+                        boysGuide: "建議將車停在「首里杜館地下停車場」，從守禮門一路往上走動線最順。參觀完可順道在首里城附近吃碗道地的「首里沖繩麵（首里そば）」當午餐！"
+                    },
+                    {
+                        id: "d4-2",
+                        time: "14:00 - 17:30",
+                        category: "海景下午茶",
+                        categoryColor: "bg-sky-100 text-sky-700",
+                        name: "瀨長島 Umikaji Terrace 白色階梯聚落",
+                        jpName: "瀬長島ウミカジテラス",
+                        mapQuery: "Senagajima Umikaji Terrace",
+                        carNavKeyword: "瀬長島ウミカジテラス / 098-851-7446",
+                        imageUrl: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "senagajima",
+                        svgCaption: "UMIKAJI TERRACE ・ 沖繩小希臘與低空飛越客機",
+                        highlights: "緊鄰那霸機場跑道南端的絕美海島！依山坡而建的純白建築階梯面對著湛藍大海，每隔幾分鐘就有飛機從頭頂超低空呼嘯降落，震撼感十足。",
+                        boysGuide: "必吃超人氣「幸福鬆餅（幸せのパンケーキ）」或大份量夏威夷蒜蓉蝦飯！12 月日落約在 17:40 左右，在海景露台吹海風看夕陽沉入東海超級療癒。"
+                    },
+                    {
+                        id: "d4-3",
+                        time: "17:30 - 23:00",
+                        category: "絕景溫泉住宿",
+                        categoryColor: "bg-amber-100 text-amber-800",
+                        name: "琉球溫泉 瀨長島飯店（龍神之湯）",
+                        jpName: "琉球温泉 瀬長島ホテル 龍神の湯",
+                        mapQuery: "Ryukyu Onsen Senagajima Hotel",
+                        carNavKeyword: "琉球温泉 瀬長島ホテル / 098-851-7077",
+                        imageUrl: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "ryujinOnsen",
+                        svgCaption: "RYUJIN ONSEN ・ 露天立湯賞機場跑道燈海",
+                        highlights: "入住瀨長島最高點的頂級溫泉飯店，房客可無限次享用天然「龍神之湯」！其中最著名的「露天立湯（深度 120cm）」能站著泡湯直視那霸機場跑道燈光與起降飛機。",
+                        boysGuide: "這趟旅行最奢華的享受！推薦傍晚夕陽時分泡一次、睡前看機場夜景再泡一次，隔天早上醒來泡個朝湯再出發，徹底充飽電！"
+                    }
+                ]
+            },
+            {
+                day: 5,
+                date: "12/27 (週日)",
+                shortTitle: "Day 5",
+                tabDate: "12/27",
+                theme: "機場 10 分鐘圈・神社參拜與海鮮痛風餐",
+                routeSummary: "瀨長島出發 ➔ 波上宮 ➔ 泊港漁市場海鮮餐 ➔ 加滿油還車至那霸機場",
+                driveTime: "總車程約 35 分鐘（全程在機場 10-15 分鐘生活圈內）",
+                hotel: "溫暖的家（搭機返台）",
+                proTip: "最後一天行程都在那霸機場附近！週日漁市場人潮較多，建議 10:30 前抵達泊港漁市場搶鮮度；還車前務必預留 30 分鐘加油與接駁車時間。",
+                spots: [
+                    {
+                        id: "d5-1",
+                        time: "09:15 - 10:15",
+                        category: "海崖神社",
+                        categoryColor: "bg-rose-100 text-rose-700",
+                        name: "波上宮（懸崖上的琉球八社之首）",
+                        jpName: "波上宮",
+                        mapQuery: "Naminoue Shrine Naha",
+                        carNavKeyword: "波上宮 / 098-868-3697",
+                        imageUrl: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "naminoue",
+                        svgCaption: "NAMINOUE SHRINE ・ 矗立於珊瑚礁斷崖的守護神社",
+                        highlights: "建在珊瑚礁斷崖上的歷史神社，自古守護著出海船隻與旅人平安。參拜完可步行 2 分鐘到旁邊的「波之上海灘」遠眺懸崖神社全貌，是明信片經典角度。",
+                        boysGuide: "一定要買波上宮限定的「書包御守」或「交通安全御守」保佑自駕平安！神社旁停車場車位較少，早上 9 點多抵達最順暢。"
+                    },
+                    {
+                        id: "d5-2",
+                        time: "10:30 - 12:30",
+                        category: "海鮮大餐",
+                        categoryColor: "bg-orange-100 text-orange-700",
+                        name: "泊港漁市場（泊いゆまち）",
+                        jpName: "泊いゆまち 泊港漁市場",
+                        mapQuery: "Tomari Iyumachi Fish Market Naha",
+                        carNavKeyword: "泊いゆまち / 098-868-1096",
+                        imageUrl: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "fishMarket",
+                        svgCaption: "TOMARI IYUMACHI ・ 產地直送黑鮪魚與海膽痛風餐",
+                        highlights: "那霸市區最接地氣的室內海鮮市場！20 多間水產攤位擺滿當日現撈黑鮪魚、北海道海膽、甜蝦、鮭魚卵盒與現烤大生蠔，價格實惠且鮮度爆表。",
+                        boysGuide: "來到漁市場直接點滿一桌最過癮！推薦買現切黑鮪魚大腹、整盒海膽＋一碗豪華海鮮丼，搭配現煮魚湯，當作回台灣前的最終大餐超過癮！"
+                    },
+                    {
+                        id: "d5-3",
+                        time: "13:30 - 15:30",
+                        category: "滿油還車・返台",
+                        categoryColor: "bg-ocean-100 text-ocean-800",
+                        name: "那霸機場周邊加油還車 ➔ 那霸機場",
+                        jpName: "那覇空港 国際線旅客ターミナル",
+                        mapQuery: "Naha Airport International Terminal",
+                        carNavKeyword: "那覇空港 / 098-857-6851",
+                        imageUrl: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80",
+                        svgTheme: "departure",
+                        svgCaption: "SAFE FLIGHT HOME ・ 滿載戰利品與回憶返台",
+                        highlights: "前往租車公司指定的加油站加滿「Regular（レギュラー）」汽油並保留收據，隨後辦理還車手續並搭乘接駁車抵達那霸機場國際線航廈。",
+                        boysGuide: "建議最晚在「班機起飛前 2.5 小時」抵達還車營業所！進機場出境前還能最後衝刺買「豬肉蛋飯糰（ポーたま）」與機場限定伴手禮。"
+                    }
+                ]
+            }
+        ];
+
+        // 狀態管理
+        let currentDayIndex = 0;
+
+        /**
+         * 生成專屬景點情境 SVG 示意圖（以直式比例 3:4 / 4:5 構圖，適配手機直式縮圖與圖片備援）
+         */
+        function generateSceneSVG(theme) {
+            const themes = {
+                airport: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient>
+                        </defs>
+                        <rect width="450" height="600" fill="url(#sky1)"/>
+                        <circle cx="360" cy="110" r="34" fill="#fde047" opacity="0.88"/>
+                        <path d="M0 410 Q120 380 230 405 T450 395 L450 600 L0 600 Z" fill="#0369a1"/>
+                        <path d="M0 465 L450 465 L450 600 L0 600 Z" fill="#334155"/>
+                        <line x1="225" y1="485" x2="225" y2="585" stroke="#f8fafc" stroke-width="5" stroke-dasharray="22 18"/>
+                        <g transform="translate(80, 225) rotate(-14)">
+                            <path d="M15 40 L155 24 L205 6 L218 14 L182 36 L230 40 L244 26 L256 30 L242 48 L254 60 L240 62 L222 52 L150 56 L112 86 L95 83 L120 55 L35 56 L10 65 L2 60 Z" fill="#ffffff"/>
+                            <path d="M55 39 L145 30" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+                    </svg>`,
+                dino: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="jungle" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
+                        </defs>
+                        <rect width="450" height="600" fill="url(#jungle)"/>
+                        <circle cx="110" cy="130" r="110" fill="#22c55e" opacity="0.2"/>
+                        <circle cx="350" cy="110" r="130" fill="#4ade80" opacity="0.15"/>
+                        <path d="M55 600 Q75 360 35 160 M55 380 L15 335 M55 320 L105 275 M55 255 L18 210" stroke="#052e16" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <path d="M395 600 Q375 350 415 150 M395 360 L435 315 M395 295 L345 255" stroke="#052e16" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <path d="M115 540 L155 475 L195 470 L220 420 L248 270 L292 248 L318 265 L308 282 L272 285 L254 425 L298 455 L318 540 L290 540 L274 485 L208 490 L190 540 L162 540 L176 492 L138 540 Z" fill="#14532d" stroke="#86efac" stroke-width="2"/>
+                    </svg>`,
+                americanVillage: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient>
+                        </defs>
+                        <rect width="450" height="600" fill="url(#nightSky)"/>
+                        <path d="M0 70 Q112 125 225 70 T450 70" stroke="#fbbf24" stroke-width="3" fill="none"/>
+                        <circle cx="75" cy="95" r="5" fill="#f43f5e"/><circle cx="150" cy="100" r="5" fill="#34d399"/><circle cx="225" cy="70" r="5" fill="#fbbf24"/><circle cx="300" cy="98" r="5" fill="#38bdf8"/><circle cx="375" cy="92" r="5" fill="#f43f5e"/>
+                        <rect x="45" y="340" width="110" height="190" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                        <rect x="295" y="320" width="115" height="210" rx="8" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
+                        <polygon points="225,210 175,335 200,335 160,445 290,445 250,335 275,335" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+                        <polygon points="225,188 231,203 247,203 234,212 239,227 225,218 211,227 216,212 203,203 219,203" fill="#fbbf24"/>
+                        <rect x="0" y="530" width="450" height="70" fill="#020617"/>
+                    </svg>`,
+                beachCafe: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="oceanDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="62%" stop-color="#0284c7"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+                        </defs>
+                        <rect width="450" height="600" fill="url(#oceanDay)"/>
+                        <circle cx="355" cy="115" r="38" fill="#fef08a"/>
+                        <rect x="0" y="365" width="450" height="135" fill="#0ea5e9"/>
+                        <path d="M0 490 Q112 472 225 492 T450 485 L450 600 L0 600 Z" fill="#fef3c7"/>
+                        <path d="M105 310 Q175 245 245 310 Z" fill="#f43f5e"/>
+                        <line x1="175" y1="310" x2="175" y2="505" stroke="#ffffff" stroke-width="5"/>
+                    </svg>`,
+                botanicalLights: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="450" height="600" fill="#090d16"/>
+                        <circle cx="225" cy="280" r="140" fill="#f59e0b" opacity="0.18"/>
+                        <circle cx="130" cy="330" r="95" fill="#ec4899" opacity="0.18"/>
+                        <circle cx="320" cy="310" r="105" fill="#06b6d4" opacity="0.18"/>
+                        <path d="M85 600 L98 220 M98 220 L55 255 M98 220 L142 250 M98 220 L68 188 M98 220 L128 188" stroke="#fbbf24" stroke-width="4" fill="none"/>
+                        <path d="M360 600 L347 210 M347 210 L304 245 M347 210 L390 240 M347 210 L318 178 M347 210 L376 178" stroke="#38bdf8" stroke-width="4" fill="none"/>
+                        <ellipse cx="225" cy="485" rx="115" ry="24" fill="#f472b6" opacity="0.5"/>
+                        <path d="M180 480 Q225 405 270 480 Z" fill="#fde047" opacity="0.85"/>
+                    </svg>`,
+                onsen: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="450" height="600" fill="#1e293b"/>
+                        <circle cx="225" cy="240" r="85" fill="#fb923c" opacity="0.25"/>
+                        <path d="M185 360 Q170 305 190 250" stroke="#f8fafc" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+                        <path d="M225 345 Q210 285 230 220" stroke="#f8fafc" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.85"/>
+                        <path d="M265 360 Q250 305 270 250" stroke="#f8fafc" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+                        <path d="M145 410 Q225 445 305 410" stroke="#fbbf24" stroke-width="7" fill="none" stroke-linecap="round"/>
+                    </svg>`,
+                mall: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="450" height="600" fill="#0369a1"/>
+                        <rect x="65" y="140" width="320" height="330" rx="16" fill="#0c4a6e" stroke="#38bdf8" stroke-width="4"/>
+                        <circle cx="170" cy="295" r="24" fill="#fbbf24" opacity="0.85"/>
+                        <path d="M250 300 Q290 272 320 300 Q290 328 250 300 Z" fill="#38bdf8"/>
+                        <circle cx="115" cy="395" r="6" fill="#bae6fd"/><circle cx="135" cy="365" r="4" fill="#bae6fd"/>
+                    </svg>`,
+                parcoSea: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="450" height="600" fill="#0284c7"/>
+                        <rect x="0" y="380" width="450" height="220" fill="#06b6d4"/>
+                        <rect x="55" y="135" width="340" height="245" rx="12" fill="#f8fafc" opacity="0.92"/>
+                        <line x1="55" y1="255" x2="395" y2="255" stroke="#0284c7" stroke-width="4"/>
+                    </svg>`,
+                cityStop: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="450" height="600" fill="#334155"/>
+                        <rect x="60" y="210" width="95" height="390" fill="#475569"/>
+                        <rect x="175" y="150" width="110" height="450" fill="#64748b"/>
+                        <rect x="305" y="240" width="90" height="360" fill="#475569"/>
+                    </svg>`,
+                yatai: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="450" height="600" fill="#18181b"/>
+                        <line x1="35" y1="130" x2="415" y2="130" stroke="#71717a" stroke-width="4"/>
+                        <ellipse cx="105" cy="165" rx="20" ry="28" fill="#ef4444"/><ellipse cx="185" cy="165" rx="20" ry="28" fill="#f97316"/>
+                        <ellipse cx="265" cy="165" rx="20" ry="28" fill="#ef4444"/><ellipse cx="345" cy="165" rx="20" ry="28" fill="#f59e0b"/>
+                        <rect x="65" y="360" width="320" height="190" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>
+                    </svg>`,
+                shuriCastle: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="450" height="600" fill="#0ea5e9"/>
+                        <path d="M65 255 Q225 195 385 255 L360 285 L90 285 Z" fill="#991b1b"/>
+                        <rect x="105" y="285" width="240" height="165" fill="#dc2626"/>
+                        <rect x="190" y="315" width="70" height="135" fill="#fbbf24" opacity="0.85"/>
+                        <rect x="55" y="450" width="340" height="150" fill="#cbd5e1"/>
+                    </svg>`,
+                senagajima: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="55%" stop-color="#fb923c"/><stop offset="100%" stop-color="#fde047"/></linearGradient>
+                        </defs>
+                        <rect width="450" height="600" fill="url(#sunset)"/>
+                        <circle cx="320" cy="310" r="40" fill="#fef08a"/>
+                        <rect x="0" y="385" width="450" height="215" fill="#0369a1"/>
+                        <rect x="65" y="325" width="90" height="65" fill="#ffffff" rx="4"/>
+                        <rect x="115" y="275" width="90" height="65" fill="#f8fafc" rx="4"/>
+                        <rect x="165" y="230" width="85" height="55" fill="#ffffff" rx="4"/>
+                    </svg>`,
+                ryujinOnsen: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="450" height="600" fill="#0f172a"/>
+                        <circle cx="330" cy="210" r="34" fill="#f97316"/>
+                        <rect x="0" y="340" width="450" height="260" fill="#0284c7" opacity="0.75"/>
+                        <line x1="45" y1="348" x2="405" y2="348" stroke="#fbbf24" stroke-width="3" stroke-dasharray="14 14"/>
+                    </svg>`,
+                naminoue: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="450" height="600" fill="#38bdf8"/>
+                        <rect x="0" y="395" width="450" height="205" fill="#0284c7"/>
+                        <polygon points="65,600 125,310 315,310 375,600" fill="#78716c"/>
+                        <rect x="155" y="245" width="120" height="65" fill="#dc2626"/>
+                        <path d="M135 245 L215 200 L295 245 Z" fill="#991b1b"/>
+                    </svg>`,
+                fishMarket: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="450" height="600" fill="#0c4a6e"/>
+                        <circle cx="225" cy="315" r="105" fill="#1e293b" stroke="#fbbf24" stroke-width="6"/>
+                        <circle cx="192" cy="292" r="32" fill="#f97316"/>
+                        <circle cx="258" cy="298" r="30" fill="#ef4444"/>
+                        <circle cx="225" cy="345" r="28" fill="#facc15"/>
+                    </svg>`,
+                departure: `
+                    <svg viewBox="0 0 450 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="450" height="600" fill="#0369a1"/>
+                        <circle cx="120" cy="180" r="55" fill="#bae6fd" opacity="0.3"/>
+                        <path d="M120 340 L275 275 L335 245 L350 258 L305 292 L355 305 L370 288 L385 295 L365 322 L270 330 L215 375 L195 368 L228 328 L135 352 Z" fill="#ffffff"/>
+                    </svg>`
+            };
+            return themes[theme] || themes.airport;
+        }
+
+        /**
+         * 顯示自訂底部提示訊息 (取代瀏覽器 alert)
+         */
+        function showToast(message, isSuccess = true) {
+            const container = document.getElementById('toast-container');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            iconEl.className = isSuccess
+                ? 'fa-solid fa-circle-check text-emerald-400 text-base'
+                : 'fa-solid fa-circle-info text-sky-400 text-base';
+
+            container.classList.remove('opacity-0', 'translate-y-4');
+            container.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                container.classList.remove('opacity-100', 'translate-y-0');
+                container.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        /**
+         * 一鍵複製日本車機關鍵字/電話號碼 (使用 execCommand 相容 iFrame)
+         */
+        function copyCarNavText(text, spotName) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`已複製「${spotName}」車機關鍵字：${text}`);
+            } catch (err) {
+                showToast('複製失敗，請手動長按選取文字', false);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        /**
+         * 渲染 5 天分頁導覽按鈕
+         */
+        function renderTabs() {
+            const tabsContainer = document.getElementById('day-tabs');
+            tabsContainer.innerHTML = itineraryData.map((item, idx) => {
+                const isActive = idx === currentDayIndex;
+
+                return `
+                    <button
+                        role="tab"
+                        aria-selected="${isActive}"
+                        onclick="selectDay(${idx})"
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all cursor-pointer border ${
+                            isActive
+                                ? 'bg-ocean-600 text-white border-ocean-600 shadow-md shadow-ocean-600/25 scale-[1.02]'
+                                : 'bg-slate-100/80 text-slate-600 border-transparent hover:bg-slate-200/80 hover:text-slate-900'
+                        }"
+                    >
+                        <span>${item.shortTitle}</span>
+                        <span class="text-xs px-1.5 py-0.5 rounded-md ${
+                            isActive ? 'bg-white/20 text-white' : 'bg-white text-slate-500'
+                        }">${item.tabDate}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /**
+         * 渲染當前選定日期的總覽與景點時間軸卡片（以手機直式閱讀為優先）
+         */
+        function renderActiveDay() {
+            const dayData = itineraryData[currentDayIndex];
+            const overviewEl = document.getElementById('day-overview');
+            const timelineEl = document.getElementById('timeline-container');
+
+            // 1. 渲染當日總覽卡片（直式單欄堆疊優先，大螢幕再展開雙欄）
+            overviewEl.innerHTML = `
+                <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <span class="self-start inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+                            <i class="fa-regular fa-calendar"></i> ${dayData.date}
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+                            <i class="fa-solid fa-gauge-high text-ocean-500"></i> ${dayData.driveTime}
+                        </span>
+                    </div>
+
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-4">${dayData.theme}</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-ocean-100 text-ocean-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-route"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-slate-400">今日自駕路線</div>
+                                <div class="text-sm font-bold text-slate-800 mt-0.5 leading-snug">${dayData.routeSummary}</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-bed"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-slate-400">今晚下榻住宿</div>
+                                <div class="text-sm font-bold text-slate-800 mt-0.5 leading-snug">${dayData.hotel}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 微調小叮嚀 -->
+                    <div class="bg-gradient-to-r from-amber-50 to-orange-50/70 border border-amber-200/80 rounded-2xl p-3.5 flex items-start gap-3">
+                        <i class="fa-solid fa-lightbulb text-amber-500 text-lg mt-0.5 shrink-0"></i>
+                        <div class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+                            <strong class="font-bold">當日自駕節奏叮嚀：</strong>${dayData.proTip}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 2. 渲染景點時間軸卡片（左側直式 3:4 縮圖 + 右側景點說明與導航按鈕，避免橫圖在手機上被壓縮變形）
+            // 2. 渲染景點時間軸卡片（嚴格由上到下 4 部分：1.左上示意圖/右上時間與標題 2.景點介紹 3.自駕攻略與提醒 4.開啟Google導航 & 車機電話）
+            timelineEl.innerHTML = dayData.spots.map((spot, index) => {
+                const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.mapQuery)}`;
+
+                return `
+                    <article class="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-sm border border-slate-200/90 card-hover flex flex-col gap-3.5">
+                        
+                        <!-- 第 1 部分：左上角示意圖（直式 3:4 比例搭配 object-cover，避免壓縮）＋ 右上角時間與標題 -->
+                        <div class="flex flex-row items-start gap-3 sm:gap-4">
+                            <!-- 左上角：直式景點示意圖 -->
+                            <div class="relative w-24 sm:w-28 aspect-[3/4] shrink-0 rounded-xl sm:rounded-2xl bg-slate-900 overflow-hidden group">
+                                <div class="absolute inset-0 w-full h-full">
+                                    ${generateSceneSVG(spot.svgTheme)}
+                                </div>
+                                <img
+                                    src="${spot.imageUrl}"
+                                    alt="${spot.name}"
+                                    loading="lazy"
+                                    onerror="this.style.display='none'"
+                                    class="relative z-10 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                />
+                                <div class="absolute inset-0 z-20 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/30 p-1.5 sm:p-2 flex flex-col justify-between">
+                                    <span class="self-start px-1.5 py-0.5 rounded text-[10px] font-black tracking-wider bg-slate-950/75 text-xmasgold-400 backdrop-blur-sm">
+                                        0${index + 1}
+                                    </span>
+                                    <span class="text-[10px] font-semibold text-white/95 leading-tight line-clamp-2 drop-shadow">
+                                        ${spot.svgCaption.split('・')[1]?.trim() || spot.category}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- 右上角：時間與標題 -->
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-slate-100 text-slate-700">
+                                        <i class="fa-regular fa-clock text-ocean-600"></i> ${spot.time}
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-bold ${spot.categoryColor}">
+                                        ${spot.category}
+                                    </span>
+                                </div>
+                                <h3 class="text-base sm:text-xl font-black text-slate-900 leading-snug">
+                                    ${spot.name}
+                                </h3>
+                                <p class="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">
+                                    ${spot.jpName}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 第 2 部分：景點介紹 -->
+                        <div class="pt-0.5">
+                            <div class="text-xs font-extrabold text-slate-500 mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-map-pin text-ocean-600"></i>
+                                <span>景點介紹</span>
+                            </div>
+                            <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">
+                                ${spot.highlights}
+                            </p>
+                        </div>
+
+                        <!-- 第 3 部分：自駕攻略與提醒 -->
+                        <div class="bg-ocean-50/75 border border-ocean-100 rounded-xl p-2.5 sm:p-3 flex items-start gap-2.5">
+                            <div class="w-6 h-6 rounded-lg bg-ocean-600 text-white flex items-center justify-center shrink-0 mt-0.5 text-[11px]">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <span class="font-bold text-ocean-900">自駕攻略與提醒：</span>${spot.boysGuide}
+                            </div>
+                        </div>
+
+                        <!-- 第 4 部分：開啟 Google 導航 & 車機電話 -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-0.5">
+                            <a
+                                href="${googleMapsUrl}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-ocean-600 to-ocean-500 hover:from-ocean-700 hover:to-ocean-600 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm shadow-ocean-600/20 transition"
+                            >
+                                <i class="fa-solid fa-location-arrow text-xmasgold-300"></i>
+                                <span>開啟 Google 導航</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                            </a>
+
+                            <button
+                                onclick="copyCarNavText('${spot.carNavKeyword}', '${spot.name}')"
+                                class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-700 font-bold text-xs border border-slate-200 transition cursor-pointer"
+                                title="點擊複製日本車機搜尋名稱或電話"
+                            >
+                                <i class="fa-solid fa-car text-ocean-600"></i>
+                                <span>車機電話：${spot.carNavKeyword.split('/')[1]?.trim() || spot.carNavKeyword}</span>
+                                <i class="fa-regular fa-copy text-slate-400"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // 3. 更新底部前後天切換按鈕狀態
+            const prevBtn = document.getElementById('prev-day-btn');
+            const nextBtn = document.getElementById('next-day-btn');
+            const prevLabel = document.getElementById('prev-day-label');
+            const nextLabel = document.getElementById('next-day-label');
+
+            prevBtn.disabled = currentDayIndex === 0;
+            nextBtn.disabled = currentDayIndex === itineraryData.length - 1;
+
+            prevLabel.textContent = currentDayIndex > 0 ? `查看 ${itineraryData[currentDayIndex - 1].shortTitle}` : '已是第一天';
+            nextLabel.textContent = currentDayIndex < itineraryData.length - 1 ? `前往 ${itineraryData[currentDayIndex + 1].shortTitle}` : '行程圓滿結束';
+        }
+
+        /**
+         * 切換至指定分頁
+         */
+        function selectDay(index) {
+            currentDayIndex = index;
+            renderTabs();
+            renderActiveDay();
+            // 若畫面已往下捲動超過導覽列，切換分頁時平滑回到內容頂端方便閱讀
+            const navTop = document.querySelector('nav').offsetTop;
+            if (window.scrollY > navTop) {
+                window.scrollTo({ top: navTop, behavior: 'smooth' });
+            }
+        }
+
+        /**
+         * 切換至指定分頁（同步更新網址 Hash 方便書籤與分享）
+         */
+        function selectDay(index) {
+            currentDayIndex = index;
+            window.history.replaceState(null, '', `#day-${index + 1}`);
+            renderTabs();
+            renderActiveDay();
+            // 若畫面已往下捲動超過導覽列，切換分頁時平滑回到內容頂端方便閱讀
+            const navTop = document.querySelector('nav').offsetTop;
+            if (window.scrollY > navTop) {
+                window.scrollTo({ top: navTop, behavior: 'smooth' });
+            }
+        }
+
+        /**
+         * 上一天 / 下一天切換
+         */
+        function changeDay(delta) {
+            const nextIdx = currentDayIndex + delta;
+            if (nextIdx >= 0 && nextIdx < itineraryData.length) {
+                selectDay(nextIdx);
+            }
+        }
+
+        // 頁面載入初始化（支援從網址 #day-1 ~ #day-5 直接開啟指定天數）
+        window.addEventListener('DOMContentLoaded', () => {
+            const hashMatch = window.location.hash.match(/^#day-([1-5])$/);
+            if (hashMatch) {
+                currentDayIndex = parseInt(hashMatch[1], 10) - 1;
+            }
+            renderTabs();
+            renderActiveDay();
+        });
+    </script>
+</body>
+</html>
